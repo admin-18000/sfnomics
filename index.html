@@ -281,8 +281,15 @@
     .engine h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin-bottom: 0.3rem; }
     .engine .q { font-style: italic; color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; font-family: var(--serif); }
     .engine .body { font-size: 0.92rem; }
+    .engine .candidates {
+      margin-top: 1rem; padding: 0.6rem 0.75rem;
+      background: var(--surface); border-radius: 3px;
+      font-size: 0.78rem; color: var(--ink); line-height: 1.5;
+    }
+    .engine .candidates b { color: var(--accent); font-weight: 600; letter-spacing: 0.02em; }
+    .engine .candidates i { color: var(--signal); font-style: italic; }
     .engine .out {
-      margin-top: 1.2rem; padding-top: 0.9rem;
+      margin-top: 1rem; padding-top: 0.9rem;
       border-top: 1px dashed var(--rule);
       font-family: var(--mono); font-size: 0.82rem; color: var(--signal);
     }
@@ -304,32 +311,38 @@
     <div class="engine-grid">
       <div class="engine">
         <span class="code">M1</span>
-        <h3><span class="fr">Régression logistique</span><span class="en">Logistic regression</span></h3>
+        <h3><span class="fr">Famille régression</span><span class="en">Regression family</span></h3>
         <div class="q fr">L'équipement est-il tombé lors de l'événement ?</div>
         <div class="q en">Did the equipment fail during the event?</div>
-        <div class="body fr">Modèle binaire avec interaction densité de SfN × géométrie de face, ajusté pour les attributs d'équipement, l'intensité locale de l'aléa, et les covariables de site.</div>
-        <div class="body en">Binary outcome model with an SfN density × facing geometry interaction, adjusted for equipment attributes, local hazard intensity, and site covariates.</div>
-        <div class="out"><span class="fr">Sortie : Odds Ratio ajusté — protecteur si OR &lt; 1</span><span class="en">Output: adjusted Odds Ratio — protective if OR &lt; 1</span></div>
+        <div class="body fr">Modélisation du résultat binaire ou de comptage avec interaction densité de SfN × géométrie de face, ajusté pour attributs d'équipement, intensité locale de l'aléa et covariables de site.</div>
+        <div class="body en">Modelling of the binary or count outcome with an SfN density × facing geometry interaction, adjusted for equipment attributes, local hazard intensity and site covariates.</div>
+        <div class="candidates"><span class="fr"><b>Candidats</b> : Logistique <i>(référence)</i> · Poisson · Binomiale nég. · Multinomiale · Ordinale</span><span class="en"><b>Candidates</b>: Logistic <i>(reference)</i> · Poisson · Negative binomial · Multinomial · Ordinal</span></div>
+        <div class="out"><span class="fr">Sortie : Odds Ratio ou équivalent — protecteur si &lt; 1</span><span class="en">Output: Odds Ratio or equivalent — protective if &lt; 1</span></div>
       </div>
       <div class="engine">
         <span class="code">M2</span>
-        <h3><span class="fr">Modèle de Cox</span><span class="en">Cox proportional hazards</span></h3>
+        <h3><span class="fr">Famille survie</span><span class="en">Survival family</span></h3>
         <div class="q fr">Combien de temps l'équipement survit-il sous contexte donné ?</div>
         <div class="q en">How long does the equipment survive under a given context?</div>
-        <div class="body fr">Hazards proportionnels sur la durée de vie, événement défini à l'occurrence de l'aléa. Variance robuste pour tenir compte de la corrélation spatiale résiduelle.</div>
-        <div class="body en">Proportional hazards on equipment lifetime, event defined at hazard occurrence. Robust variance to account for residual spatial correlation.</div>
+        <div class="body fr">Modélisation du temps avant défaillance sur la durée de vie, événement défini à l'occurrence de l'aléa, variance robuste pour la corrélation spatiale résiduelle.</div>
+        <div class="body en">Time-to-failure modelling on equipment lifetime, event defined at hazard occurrence, robust variance for residual spatial correlation.</div>
+        <div class="candidates"><span class="fr"><b>Candidats</b> : Cox <i>(référence)</i> · AFT · Risques concurrents · Fragilité partagée</span><span class="en"><b>Candidates</b>: Cox <i>(reference)</i> · AFT · Competing risks · Shared frailty</span></div>
         <div class="out"><span class="fr">Sortie : Hazard Ratio — protecteur si HR &lt; 1</span><span class="en">Output: Hazard Ratio — protective if HR &lt; 1</span></div>
       </div>
       <div class="engine">
         <span class="code">M3</span>
-        <h3><span class="fr">Proxy territorial OLS</span><span class="en">Territorial OLS proxy</span></h3>
+        <h3><span class="fr">Famille spatiale</span><span class="en">Spatial family</span></h3>
         <div class="q fr">Quelle part du risque est locale, quelle part vient du paysage ?</div>
         <div class="q en">What share of risk is local, what share comes from the landscape?</div>
-        <div class="body fr">Moindres carrés ordinaires sur le résultat binaire, structure identique à M1 sans transformation logistique. Produit un coefficient β directement interprétable à l'échelle du paysage.</div>
-        <div class="body en">Ordinary least squares on the binary outcome, identical structure to M1 without the logistic transform. Yields a β coefficient directly interpretable at landscape scale.</div>
+        <div class="body fr">Décomposition territoriale du signal, structure identique à M1 avec explicitation de l'effet d'échelle paysage. Produit un coefficient directement interprétable à l'échelle territoriale.</div>
+        <div class="body en">Territorial decomposition of the signal, same structure as M1 making the landscape-scale effect explicit. Yields a coefficient directly interpretable at territorial scale.</div>
+        <div class="candidates"><span class="fr"><b>Candidats</b> : Proxy OLS <i>(référence)</i> · SAR · CAR · GWR · Krigeage · Processus gaussien</span><span class="en"><b>Candidates</b>: OLS proxy <i>(reference)</i> · SAR · CAR · GWR · Kriging · Gaussian process</span></div>
         <div class="out"><span class="fr">Sortie : Coefficient β — protecteur si β &lt; 0</span><span class="en">Output: β coefficient — protective if β &lt; 0</span></div>
       </div>
     </div>
+
+    <p style="font-size: 0.86rem; color: var(--muted); margin-top: 1.5rem; font-style: italic;" class="fr">La structure à trois familles est fondamentale et irréductible. Le choix du moteur précis <em>dans</em> chaque famille est substituable selon la nature de la donnée disponible, la taille de l'échantillon et les contraintes de validité. Les méthodes marquées <i>référence</i> sont celles retenues dans l'instanciation initiale du cadre.</p>
+    <p style="font-size: 0.86rem; color: var(--muted); margin-top: 1.5rem; font-style: italic;" class="en">The three-family structure is fundamental and irreducible. The specific engine choice <em>within</em> each family is substitutable depending on data nature, sample size and validity constraints. Methods flagged as <i>reference</i> are those retained in the framework's initial instantiation.</p>
 
     <div class="conv">
       <strong class="fr">Convergence = triangulation.</strong>
