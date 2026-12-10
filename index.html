@@ -400,8 +400,10 @@
       <div>
         <p class="fr">L'effet protecteur d'une SfN n'est mesurable que si le mécanisme physique sous-jacent peut s'exprimer. En dessous d'un seuil énergétique de l'aléa, l'effet existe probablement mais reste statistiquement indétectable — noyé dans le bruit des autres facteurs. Produire un verdict dans ce régime reviendrait à sur-interpréter du bruit.</p>
         <p class="fr">Le cadre exige donc une <em>stratification par intensité locale d'aléa</em>, et impose explicitement le silence statistique dans les régimes sous-seuil. La ré-émergence du même signal triangulé sur la strate au-dessus du seuil d'un second événement constitue à la fois une réplication et une formalisation du domaine d'application.</p>
+        <p class="fr">La mesurabilité est également conditionnée par la <em>résolution spatiale de l'analyse</em>. Le signal n'émerge qu'à la granularité où le mécanisme physique s'exprime — buffer 100 m autour de chaque équipement pour un effet brise-vent Nägeli, bande riveraine de 10 m pour une bande enherbée anti-ruissellement. Un traitement à maille trop grossière (département, région) dilue systématiquement le signal, même quand l'intensité d'aléa est suffisante. Troisième dimension : la <em>résolution temporelle</em> de la fenêtre d'exposition, qui doit cadrer l'événement sans être noyée par des conditions de bruit pré/post. Les trois dimensions — intensité, gradient spatial, fenêtre temporelle — opèrent conjointement : le silence sur l'une suffit à rendre l'analyse muette.</p>
         <p class="en">The protective effect of an NbS is only measurable when the underlying physical mechanism can express itself. Below a hazard energy threshold, the effect probably exists but remains statistically undetectable — drowned in the noise of other factors. Producing a verdict in this regime would amount to over-interpreting noise.</p>
         <p class="en">The framework therefore requires <em>stratification by local hazard intensity</em> and explicitly imposes statistical silence in sub-threshold regimes. Re-emergence of the same triangulated signal on the above-threshold stratum of a second event constitutes both replication and formalisation of the application domain.</p>
+        <p class="en">Measurability is also conditioned by the <em>spatial resolution of the analysis</em>. The signal only emerges at the granularity at which the physical mechanism expresses itself — a 100 m buffer around each unit for a Nägeli windbreak effect, a 10 m riparian strip for a runoff grass strip. Coarse-grained processing (department, region) systematically dilutes the signal, even when hazard intensity suffices. A third dimension: the <em>temporal resolution</em> of the exposure window, which must frame the event without being drowned by pre/post noise. The three dimensions — intensity, spatial gradient, temporal window — operate jointly: silence on any one makes the analysis mute.</p>
         <div class="rule-box">
           <strong class="fr">Règle d'activation.</strong>
           <strong class="en">Activation rule.</strong>
@@ -553,9 +555,9 @@
           <text x="432" y="261" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="var(--signal)" text-anchor="middle" class="en" style="display:none">Equip. attributes</text>
           <text x="432" y="289" font-family="IBM Plex Sans" font-size="8" fill="var(--muted)" text-anchor="middle" font-style="italic" class="fr">matériau, âge, hauteur</text>
           <text x="432" y="289" font-family="IBM Plex Sans" font-size="8" fill="var(--muted)" text-anchor="middle" font-style="italic" class="en" style="display:none">material, age, height</text>
-          <!-- Edge label: in the clear gap above the green arrow -->
-          <text x="340" y="150" font-family="IBM Plex Sans" font-size="9" fill="var(--signal)" text-anchor="middle" font-weight="600" class="fr">effet à mesurer</text>
-          <text x="340" y="150" font-family="IBM Plex Sans" font-size="9" fill="var(--signal)" text-anchor="middle" font-weight="600" class="en" style="display:none">effect of interest</text>
+          <!-- Edge label: clearly above both box tops (boxes start at y=135), in the gap -->
+          <text x="340" y="123" font-family="IBM Plex Sans" font-size="9" fill="var(--signal)" text-anchor="middle" font-weight="600" class="fr">effet à mesurer</text>
+          <text x="340" y="123" font-family="IBM Plex Sans" font-size="9" fill="var(--signal)" text-anchor="middle" font-weight="600" class="en" style="display:none">effect of interest</text>
         </svg>
       </div>
       <div>
@@ -563,6 +565,11 @@
         <p style="font-size: 0.92rem;" class="fr">Toute variable ajoutée au modèle y joue un rôle causal précis. Confondre les deux rôles rend l'estimation biaisée (si on oublie un confondant) ou inutile (si on ajuste un médiateur).</p>
         <p style="font-size: 0.92rem;" class="en">Every variable added to the model plays a precise causal role. Confusing the two roles makes the estimate either biased (if a confounder is omitted) or useless (if a mediator is adjusted).</p>
         <table class="class-table">
+          <colgroup>
+            <col style="width: 22%">
+            <col style="width: 39%">
+            <col style="width: 39%">
+          </colgroup>
           <thead>
             <tr>
               <th><span class="fr">Rôle</span><span class="en">Role</span></th>
@@ -572,32 +579,24 @@
           </thead>
           <tbody>
             <tr>
-              <td class="fr">Statut</td><td class="en">Status</td>
-              <td class="fr">Cause à la fois de l'exposition et du résultat</td>
-              <td class="fr">Cause du résultat seulement</td>
-              <td class="en" style="display:none">Causes both exposure and outcome</td>
-              <td class="en" style="display:none">Causes outcome only</td>
+              <td><span class="fr">Statut</span><span class="en">Status</span></td>
+              <td><span class="fr">Cause à la fois de l'exposition et du résultat</span><span class="en">Causes both exposure and outcome</span></td>
+              <td><span class="fr">Cause du résultat seulement</span><span class="en">Causes outcome only</span></td>
             </tr>
             <tr>
-              <td class="fr">Si omis</td><td class="en">If omitted</td>
-              <td class="fr"><strong style="color: var(--warning);">Biais</strong> sur l'estimation</td>
-              <td class="fr">Estimation moins précise, non biaisée</td>
-              <td class="en" style="display:none"><strong style="color: var(--warning);">Bias</strong> on the estimate</td>
-              <td class="en" style="display:none">Less precise estimate, unbiased</td>
+              <td><span class="fr">Si omis</span><span class="en">If omitted</span></td>
+              <td><span class="fr"><strong style="color: var(--warning);">Biais</strong> sur l'estimation</span><span class="en"><strong style="color: var(--warning);">Bias</strong> on the estimate</span></td>
+              <td><span class="fr">Estimation moins précise, non biaisée</span><span class="en">Less precise estimate, unbiased</span></td>
             </tr>
             <tr>
-              <td class="fr">Décision</td><td class="en">Decision</td>
-              <td class="fr"><strong>À ajuster</strong></td>
-              <td class="fr">Optionnelle, utile si abondante</td>
-              <td class="en" style="display:none"><strong>Must adjust</strong></td>
-              <td class="en" style="display:none">Optional, useful if available</td>
+              <td><span class="fr">Décision</span><span class="en">Decision</span></td>
+              <td><span class="fr"><strong>À ajuster</strong></span><span class="en"><strong>Must adjust</strong></span></td>
+              <td><span class="fr">Optionnelle, utile si abondante</span><span class="en">Optional, useful if available</span></td>
             </tr>
             <tr>
-              <td class="fr">Critère</td><td class="en">Criterion</td>
-              <td class="fr">Causal (DAG), pas statistique</td>
-              <td class="fr">Prédictif</td>
-              <td class="en" style="display:none">Causal (DAG), not statistical</td>
-              <td class="en" style="display:none">Predictive</td>
+              <td><span class="fr">Critère</span><span class="en">Criterion</span></td>
+              <td><span class="fr">Causal (DAG), pas statistique</span><span class="en">Causal (DAG), not statistical</span></td>
+              <td><span class="fr">Prédictif</span><span class="en">Predictive</span></td>
             </tr>
           </tbody>
         </table>
