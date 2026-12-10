@@ -14,49 +14,49 @@
          Type: Fraunces (variable serif) for display, IBM Plex Sans for body, IBM Plex Mono for formulas.
          Layout: single column, max 72ch running text, section rhythm, hero not full-viewport. ── */
   :root {
-    --paper: #F6F3EC;
-    --surface: #EFEAE0;
-    --ink: #15181D;
-    --rule: #D9D4C8;
-    --muted: #6E6B65;
-    --accent: #B9541B;
-    --accent-soft: #F3E1D3;
-    --signal: #2B5D4E;
-    --signal-soft: #DDE8E2;
-    --warning: #983B2E;
-    --warning-soft: #F2DBD6;
+    --paper: #FFFFFF;
+    --surface: #F7F7F7;
+    --ink: #0A0A0A;
+    --rule: #EAEAEA;
+    --muted: #525252;
+    --accent: #0F5132;
+    --accent-soft: #D1FAE5;
+    --signal: #0F5132;
+    --signal-soft: #D1FAE5;
+    --warning: #B91C1C;
+    --warning-soft: #FEE2E2;
     --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
     --serif: "Fraunces", Georgia, serif;
     --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --paper: #10110E;
-      --surface: #1A1C18;
-      --ink: #E8E4D7;
-      --rule: #2E2D28;
-      --muted: #9F9B91;
-      --accent: #E07A3A;
-      --accent-soft: #3A2318;
-      --signal: #7CB39F;
-      --signal-soft: #1D2E27;
-      --warning: #D16D5E;
-      --warning-soft: #37211E;
+      --paper: #0A0A0A;
+      --surface: #171717;
+      --ink: #E5E5E5;
+      --rule: #262626;
+      --muted: #A3A3A3;
+      --accent: #F59E0B;
+      --accent-soft: #3B2608;
+      --signal: #10B981;
+      --signal-soft: #052E1A;
+      --warning: #F87171;
+      --warning-soft: #3B0A0A;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --paper: #10110E;
-    --surface: #1A1C18;
-    --ink: #E8E4D7;
-    --rule: #2E2D28;
-    --muted: #9F9B91;
-    --accent: #E07A3A;
-    --accent-soft: #3A2318;
-    --signal: #7CB39F;
-    --signal-soft: #1D2E27;
-    --warning: #D16D5E;
-    --warning-soft: #37211E;
+    --paper: #0A0A0A;
+    --surface: #171717;
+    --ink: #E5E5E5;
+    --rule: #262626;
+    --muted: #A3A3A3;
+    --accent: #F59E0B;
+    --accent-soft: #3B2608;
+    --signal: #10B981;
+    --signal-soft: #052E1A;
+    --warning: #F87171;
+    --warning-soft: #3B0A0A;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
@@ -118,6 +118,8 @@
   }
   .pill:hover { color: var(--ink); border-color: var(--ink); }
   .pill.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .icon-pill { font-family: system-ui, "Apple Color Emoji", "Segoe UI Symbol"; padding: 3px 9px; font-size: 0.82rem; line-height: 1; }
+  .ctrls-sep { display: inline-block; width: 1px; height: 18px; background: var(--rule); margin: 0 4px; }
   @media (max-width: 720px) {
     nav.top .links { display: none; }
   }
@@ -140,6 +142,9 @@
     <div class="ctrls">
       <button class="pill" id="lang-fr" aria-label="Français">FR</button>
       <button class="pill" id="lang-en" aria-label="English">EN</button>
+      <span class="ctrls-sep"></span>
+      <button class="pill icon-pill" id="theme-light" aria-label="Light mode" title="Clair">☀</button>
+      <button class="pill icon-pill" id="theme-dark" aria-label="Dark mode" title="Sombre">☾</button>
     </div>
   </div>
 </nav>
@@ -1064,6 +1069,26 @@
   document.getElementById('lang-fr').addEventListener('click', () => applyLang('fr'));
   document.getElementById('lang-en').addEventListener('click', () => applyLang('en'));
   applyLang(initialLang);
+
+  // ───── Theme toggle (light / dark) ─────
+  function applyTheme(theme) {
+    if (theme === 'light' || theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', theme);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    document.getElementById('theme-light').classList.toggle('active', theme === 'light');
+    document.getElementById('theme-dark').classList.toggle('active', theme === 'dark');
+    try { localStorage.setItem('sfnomics-theme', theme); } catch (e) {}
+  }
+  let initialTheme = 'auto';
+  try {
+    const savedTheme = localStorage.getItem('sfnomics-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') initialTheme = savedTheme;
+  } catch (e) {}
+  document.getElementById('theme-light').addEventListener('click', () => applyTheme('light'));
+  document.getElementById('theme-dark').addEventListener('click', () => applyTheme('dark'));
+  applyTheme(initialTheme);
 
   // ───── Simulator ─────
   // Climate scenario multipliers (indicative, IPCC AR6 WG1 Ch 11 Western Europe range)
