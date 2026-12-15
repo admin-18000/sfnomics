@@ -623,6 +623,97 @@
         <p style="font-size: 0.86rem; color: var(--muted); font-style: italic; margin-top: 1rem;" class="en" style="display:none">To avoid: adjusting a mediator (absorbs the effect), adjusting a collider (creates spurious association), or choosing adjustments by p-value rather than by the graph.</p>
       </div>
     </div>
+
+    <!-- ─── Grille canonique × SfN-Triplet ─── -->
+    <style>
+      .canon-wrap { margin-top: 3rem; padding-top: 2rem; border-top: 1px dashed var(--rule); }
+      .canon-wrap h3 { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; margin: 0 0 0.6rem; }
+      .canon-wrap .canon-lead { font-size: 0.92rem; color: var(--muted); max-width: 55rem; margin-bottom: 1.6rem; }
+      .canon-wrap .canon-lead strong { color: var(--ink); font-weight: 600; }
+      .canon-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.88rem; }
+      .canon-table th {
+        text-align: left; padding: 0.55rem 0.8rem; font-weight: 600;
+        font-family: var(--sans); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--muted); border-bottom: 1px solid var(--rule);
+      }
+      .canon-table td { padding: 0.7rem 0.8rem; vertical-align: top; border-bottom: 1px solid var(--rule); }
+      .canon-table td:first-child { color: var(--muted); font-family: var(--mono); font-size: 0.78rem; width: 2.2rem; text-align: right; padding-right: 0.3rem; }
+      .canon-table td.concept { width: 27%; font-weight: 600; color: var(--accent); }
+      .canon-table td.response { color: var(--ink); }
+      .canon-table tr:last-child td { border-bottom: none; }
+      .canon-table .status { display: inline-block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.1rem 0.4rem; border-radius: 2px; margin-right: 0.4rem; vertical-align: 1px; }
+      .canon-table .status.ok { background: var(--signal-soft); color: var(--signal); }
+      .canon-table .status.partial { background: var(--warning-soft); color: var(--warning); }
+      .canon-table .status.not { background: #e5e5e5; color: var(--muted); }
+    </style>
+    <div class="canon-wrap">
+      <h3><span class="fr">Positionnement sur la grille canonique de l'inférence causale</span><span class="en">Positioning on the canonical grid of causal inference</span></h3>
+      <p class="canon-lead fr">SfN-Triplet s'inscrit dans le paradigme des <strong>natural experiments</strong> appliqué aux SfN sur infrastructure : un événement climatique réel crée la variation naturelle d'exposition que la randomisation produirait en laboratoire. Confronté point par point à la grille canonique en 10 concepts de l'inférence causale, voici où le cadre se tient.</p>
+      <p class="canon-lead en">SfN-Triplet belongs to the <strong>natural experiments</strong> paradigm applied to NbS on infrastructure: a real climate event creates the natural variation in exposure that randomisation would produce in a lab. Point by point against the canonical 10-concept grid of causal inference, here is where the framework stands.</p>
+      <table class="canon-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th><span class="fr">Concept canonique</span><span class="en">Canonical concept</span></th>
+            <th><span class="fr">Réponse SfN-Triplet</span><span class="en">SfN-Triplet response</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="concept"><span class="fr">Corrélation / Association / Causation</span><span class="en">Correlation / Association / Causation</span></td>
+            <td class="response"><span class="status ok">ok</span><span class="fr">Triangulation M1×M2×M3 + DAG explicite. Ne jamais prendre une association ajustée pour une causation : la causation ici est une inférence sous hypothèses nommées, pas une corrélation renommée.</span><span class="en">M1×M2×M3 triangulation + explicit DAG. An adjusted association is never treated as causation: causation here is an inference under named assumptions, not a renamed correlation.</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="concept"><span class="fr">Corrélation fallacieuse (spurious)</span><span class="en">Spurious correlation</span></td>
+            <td class="response"><span class="status ok">ok</span><span class="fr">Validation physique par la loi de Nägeli : un effet protecteur mesuré qui contredirait la décroissance physique attendue (10-30× la hauteur de haie) est spurieux par construction et rejeté.</span><span class="en">Physical validation by Nägeli's law: a measured protective effect that would contradict the expected physical decay (10-30× hedge height) is spurious by construction and rejected.</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="concept"><span class="fr">Confondants (confounding)</span><span class="en">Confounding</span></td>
+            <td class="response"><span class="status ok">ok</span><span class="fr">Confondants (Contexte, Aléa local) nommés dans le DAG et ajustés systématiquement. Table Confondant / Covariable ci-dessus.</span><span class="en">Confounders (Context, Local hazard) named in the DAG and systematically adjusted. Confounder / Covariate table above.</span></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="concept"><span class="fr">Causalité inversée (reverse causality)</span><span class="en">Reverse causality</span></td>
+            <td class="response"><span class="status ok">ok</span><span class="fr">Horodatage pré-événement de la SfN par photo-interprétation historique + mécanisme physique strictement unidirectionnel (le vent n'est pas causé par la défaillance). Le sens causal est verrouillé par le temps et par la physique.</span><span class="en">Pre-event timestamping of the NbS via historical photo-interpretation + strictly unidirectional physical mechanism (wind is not caused by the failure). Causal direction is locked by time and by physics.</span></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="concept"><span class="fr">Biais de sélection</span><span class="en">Selection bias</span></td>
+            <td class="response"><span class="status ok">ok</span><span class="fr">Population d'étude définie en amont : recensement exhaustif des équipements du territoire exposé × audit terrain systématique. Pas de filtrage sur l'issue.</span><span class="en">Study population defined upfront: exhaustive census of equipment in the exposed territory × systematic field audit. No filtering on the outcome.</span></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="concept"><span class="fr">Médiation (mediation)</span><span class="en">Mediation</span></td>
+            <td class="response"><span class="status ok">ok</span><span class="fr">Médiateurs identifiés mais non ajustés (ils absorberaient l'effet qu'on cherche à mesurer). Le DAG les positionne sur le chemin causal, pas en variable de contrôle.</span><span class="en">Mediators identified but not adjusted for (they would absorb the effect to be measured). The DAG places them on the causal path, not as control variables.</span></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td class="concept"><span class="fr">Biais de collision (collider bias)</span><span class="en">Collider bias</span></td>
+            <td class="response"><span class="status ok">ok</span><span class="fr">Colliders identifiés et explicitement non conditionnés — rôle précisé dans la table Confondant / Covariable. Un collider traité à tort en covariable crée une association artificielle qu'on refuse.</span><span class="en">Colliders identified and explicitly not conditioned on — role specified in the Confounder / Covariate table. Treating a collider as a covariate creates a spurious association that is rejected.</span></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td class="concept"><span class="fr">Contrefactuel (counterfactual)</span><span class="en">Counterfactual</span></td>
+            <td class="response"><span class="status partial">approché</span><span class="fr">Barreau 3 de Pearl approché par triangulation méthodologique et validation physique, pas atteint strictement : on ne peut pas observer la même unité avec et sans SfN. Le cadre livre un effet moyen conditionnel, pas un contrefactuel individuel.</span><span class="en">Pearl's rung 3 approached by methodological triangulation and physical validation, not strictly reached: the same unit cannot be observed with and without the NbS. The framework delivers a conditional average effect, not an individual counterfactual.</span></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td class="concept"><span class="fr">Randomisation</span><span class="en">Randomisation</span></td>
+            <td class="response"><span class="status not">n/a</span><span class="fr">Impossible en infrastructure réseau (on ne tire pas au sort la haie à planter). Jamais tentée. Remplacée par le design natural experiment ci-dessous.</span><span class="en">Impossible on network infrastructure (hedges are not planted by lottery). Never attempted. Replaced by the natural-experiment design below.</span></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td class="concept"><span class="fr">Expérience naturelle (natural experiment)</span><span class="en">Natural experiment</span></td>
+            <td class="response"><span class="status ok">cœur</span><span class="fr"><strong>Positionnement central du cadre.</strong> Goretti et Austen sont des expériences naturelles : l'événement climatique crée la variation d'exposition qui autorise l'inférence causale. SfN-Triplet rend explicite les hypothèses d'identification que ce design exige.</span><span class="en"><strong>Framework's central position.</strong> Goretti and Austen are natural experiments: the climate event creates the exposure variation that enables causal inference. SfN-Triplet makes explicit the identifying assumptions that this design requires.</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size: 0.86rem; color: var(--muted); font-style: italic; margin-top: 1.4rem;" class="fr">Grille adaptée du référentiel pédagogique en 10 concepts de l'inférence causale (correlation, spurious, confounding, reverse causality, selection bias, mediation, collider, counterfactual, randomisation, natural experiments). SfN-Triplet est honnêtement positionné comme un design <em>natural experiment</em> rigoureux — pas comme un RCT, pas comme une corrélation ajustée.</p>
+      <p style="font-size: 0.86rem; color: var(--muted); font-style: italic; margin-top: 1.4rem;" class="en">Grid adapted from the canonical 10-concept pedagogical reference for causal inference. SfN-Triplet is honestly positioned as a rigorous <em>natural experiment</em> design — not an RCT, not an adjusted correlation.</p>
+    </div>
   </div>
 </section>
 
