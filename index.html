@@ -214,6 +214,9 @@
     .hero .formula .x { color: var(--accent); padding: 0 0.3em; }
     .hero .meta { margin-top: 2rem; display: flex; gap: 2rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); font-family: var(--mono); }
     .hero .meta b { color: var(--ink); font-weight: 500; }
+    .hero .video { margin-top: 2.5rem; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--surface); }
+    .hero .video video { display: block; width: 100%; height: auto; }
+    .hero .video-caption { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); margin-top: 0.6rem; }
   </style>
   <div class="wrap">
     <div class="label fr">Un cadre d'évaluation causale</div>
@@ -237,6 +240,15 @@
       <span><span class="fr">Auteur</span><span class="en">Author</span> · <b>Thibault Njeckil</b></span>
       <span>INPI&nbsp;2026</span>
       <span>v1&nbsp;·&nbsp;2026</span>
+    </div>
+    <div class="video" aria-label="SfN-Triplet framework video">
+      <video autoplay muted loop playsinline preload="auto">
+        <source src="assets/SfN-Triplet_video_agnostic.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="video-caption">
+      <span class="fr">Le cadre en 20 secondes — triplet indivisible, instanciations, horizons.</span>
+      <span class="en">The framework in 20 seconds — indivisible triplet, instantiations, horizons.</span>
     </div>
   </div>
 </section>
