@@ -214,9 +214,21 @@
     .hero .formula .x { color: var(--accent); padding: 0 0.3em; }
     .hero .meta { margin-top: 2rem; display: flex; gap: 2rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); font-family: var(--mono); }
     .hero .meta b { color: var(--ink); font-weight: 500; }
-    .hero .video { margin-top: 2.5rem; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--surface); }
+    .hero .video {
+      margin-top: 2.5rem;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface);
+    }
     .hero .video video { display: block; width: 100%; height: auto; }
-    .hero .video-caption { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); margin-top: 0.6rem; }
+    .hero .video-caption {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-top: 0.6rem;
+    }
   </style>
   <div class="wrap">
     <div class="label fr">Un cadre d'évaluation causale</div>
@@ -242,8 +254,8 @@
       <span>v1&nbsp;·&nbsp;2026</span>
     </div>
     <div class="video" aria-label="SfN-Triplet framework video">
-      <video autoplay muted loop playsinline preload="auto">
-        <source src="SfN-Triplet_video_agnostic.mp4" type="video/mp4">
+      <video id="hero-video" autoplay muted loop playsinline preload="auto">
+        <source id="hero-video-src" src="video-fr-light.mp4" type="video/mp4">
       </video>
     </div>
     <div class="video-caption">
@@ -1252,6 +1264,9 @@
       el.style.display = (isFr === (lang === 'fr')) ? '' : 'none';
     });
     try { localStorage.setItem('sfnomics-lang', lang); } catch (e) {}
+    if (typeof updateHeroVideo === 'function') {
+      updateHeroVideo();
+    }
   }
   let initialLang = 'fr';
   try {
@@ -1264,6 +1279,28 @@
   applyLang(initialLang);
 
   // ───── Theme toggle (light / dark) ─────
+  function resolveEffectiveTheme() {
+    const stored = document.documentElement.getAttribute('data-theme');
+    if (stored === 'light' || stored === 'dark') return stored;
+    try {
+      return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    } catch (e) { return 'light'; }
+  }
+  function resolveCurrentLang() {
+    const l = document.documentElement.getAttribute('lang');
+    return (l === 'en') ? 'en' : 'fr';
+  }
+  function updateHeroVideo() {
+    const src = document.getElementById('hero-video-src');
+    const vid = document.getElementById('hero-video');
+    if (!src || !vid) return;
+    const lang = resolveCurrentLang();
+    const theme = resolveEffectiveTheme();
+    const newSrc = 'video-' + lang + '-' + theme + '.mp4';
+    if (src.getAttribute('src') === newSrc) return;
+    src.setAttribute('src', newSrc);
+    try { vid.load(); const p = vid.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  }
   function applyTheme(theme) {
     if (theme === 'light' || theme === 'dark') {
       document.documentElement.setAttribute('data-theme', theme);
@@ -1273,6 +1310,7 @@
     document.getElementById('theme-light').classList.toggle('active', theme === 'light');
     document.getElementById('theme-dark').classList.toggle('active', theme === 'dark');
     try { localStorage.setItem('sfnomics-theme', theme); } catch (e) {}
+    updateHeroVideo();
   }
   let initialTheme = 'auto';
   try {
@@ -1282,6 +1320,20 @@
   document.getElementById('theme-light').addEventListener('click', () => applyTheme('light'));
   document.getElementById('theme-dark').addEventListener('click', () => applyTheme('dark'));
   applyTheme(initialTheme);
+  // Sync video with language selected at init (after applyLang ran above)
+  updateHeroVideo();
+  // If auto-mode, react to system theme changes
+  try {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => {
+      const saved = (() => { try { return localStorage.getItem('sfnomics-theme'); } catch (e) { return null; } })();
+      if (saved !== 'light' && saved !== 'dark') {
+        updateHeroVideo();
+      }
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  } catch (e) {}
 
   // ───── Simulator ─────
   // Climate scenario multipliers (indicative, IPCC AR6 WG1 Ch 11 Western Europe range)
